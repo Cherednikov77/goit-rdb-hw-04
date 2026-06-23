@@ -19,9 +19,17 @@ INSERT INTO users (username, email) VALUES ('Ivan_Petrov', 'ivan@gmail.com');
 INSERT INTO borrowed_books (book_id, user_id, borrow_date, return_date) VALUES (1, 1, '2026-06-23', '2026-06-30');
 USE LibraryManagement;
 SELECT * FROM authors;
+SELECT COUNT(*) AS total_rows_count
+FROM (
+SELECT product_id
+    FROM order_details
+    GROUP BY product_id
+    HAVING AVG(quantity) > 21
+) AS filtered_results;
 SELECT books.title, authors.author_name 
 FROM books 
 JOIN authors ON books.author_id = authors.author_id;
+
 SELECT users.username, books.title, borrowed_books.borrow_date
 FROM borrowed_books
 JOIN users ON borrowed_books.user_id = users.user_id
@@ -35,3 +43,13 @@ FROM books
 INNER JOIN borrowed_books ON books.book_id = borrowed_books.book_id
 WHERE borrowed_books.borrow_id IS NULL;
 
+USE csv_dataset;
+
+SELECT * FROM employees 
+WHERE employee_id > 3 AND employee_id <= 10;
+SELECT product_id, AVG(quantity) AS avg_quantity, COUNT(*) AS row_count
+FROM order_details
+GROUP BY product_id
+HAVING AVG(quantity) > 21
+ORDER BY row_count DESC
+LIMIT 4 OFFSET 1;
